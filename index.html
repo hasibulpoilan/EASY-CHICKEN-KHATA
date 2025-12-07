@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chicken Shop Daily Accounting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo"><span>Chicken</span>
+          <img src="https://www.kmgpoultry.com/wp-content/uploads/2024/04/Chicken1-min-scaled.jpg" alt="Logo">
+          <span>Shop</span>
+        </div>
+
+        <div>
+          <h1 data-i18n="app_title">Ruhul Amin Chicken Shop Daily Accounting</h1>
+          <div class="kicker" data-i18n="footer_text_small">Fast • Local • Private</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label for="langSelect" class="sr-only" data-i18n="lang_label">Language</label>
+        <select id="langSelect" aria-label="Language selector">
+          <option value="en">English</option>
+          <option value="bn">বাংলা</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button id="exportBtn" class="btn" data-i18n="export_csv">Export CSV</button>
+      </div>
+    </header>
+
+    <section class="form-card card">
+      <form id="entryForm" autocomplete="off">
+        <div class="row">
+          <div class="col">
+            <label for="customerName" data-i18n="label_name">Customer Name</label>
+            <input id="customerName" type="text" placeholder="" required data-i18n-placeholder="ph_name" />
+          </div>
+
+          <div class="col col-narrow">
+            <label for="customerPhone" data-i18n="label_phone">Phone</label>
+            <input id="customerPhone" type="text" placeholder="+91 01XXXXXXXXX" data-i18n-placeholder="ph_phone" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col col-narrow">
+            <label for="chickenType" data-i18n="label_type">Type</label>
+            <select id="chickenType">
+              <option value="whole" data-i18n="opt_whole">Whole</option>
+              <option value="cut" data-i18n="opt_cut">Cut</option>
+            </select>
+          </div>
+
+          <div class="col col-narrow">
+            <label for="chickenCount" data-i18n="label_chicken">Number of Chickens</label>
+            <input id="chickenCount" type="number" min="0" step="1" value="0" required
+              data-i18n-placeholder="ph_chicken" />
+          </div>
+
+          <div class="col col-narrow">
+            <label for="unitPrice" data-i18n="label_unit">Unit Price</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="unitPrice" type="number" min="0" step="0.01" value="0.00" required style="flex:1" />
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <!-- <button type="button" class="btn small" data-preset="" title="Preset ₹120"></button>
+                <button type="button" class="btn small" data-preset="" title="Preset ₹150"></button> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <label for="totalPrice" data-i18n="label_total">Total Price</label>
+            <input id="totalPrice" type="number" min="0" step="0.01" value="0.00" required
+              data-i18n-placeholder="ph_total" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col col-narrow">
+            <label for="paymentMethod" data-i18n="label_payment">Payment Method</label>
+            <select id="paymentMethod">
+              <option value="cash">Cash</option>
+              <option value="upi">UPI</option>
+              <option value="credit">Credit</option>
+            </select>
+          </div>
+
+          <div class="col col-narrow">
+            <label for="paidAmount" data-i18n="label_paid">Paid Amount</label>
+            <input id="paidAmount" type="number" min="0" step="0.01" value="0.00" required
+              data-i18n-placeholder="ph_paid" />
+          </div>
+
+          <div class="col">
+            <label for="dueAmount" data-i18n="label_due">Due Amount</label>
+            <input id="dueAmount" type="number" min="0" step="0.01" value="0.00" readonly />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="entryDate" data-i18n="label_date">Date</label>
+            <input id="entryDate" type="date" required />
+          </div>
+
+          <div class="col">
+            <label for="notes" data-i18n="label_notes">Notes</label>
+            <input id="notes" type="text" placeholder="" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="saveBtn" type="submit" class="btn primary" data-i18n="btn_add">Add Entry</button>
+          <button id="cancelEditBtn" type="button" class="btn outline hidden" data-i18n="btn_cancel">Cancel
+            Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="summary-row">
+      <div class="summary">
+        <h3 data-i18n="summary_today">Today's Summary</h3>
+        <div class="summary-items" style="display: flex;gap: 2px;">
+          <div class="summary-item">
+            <div class="num" id="sumChickens">0</div>
+            <div class="label" data-i18n="sum_chickens">Chickens Sold</div>
+          </div>
+
+          <div class="summary-item">
+            <div class="num" id="sumPaid">0.00</div>
+            <div class="label" data-i18n="sum_paid">Money Received</div>
+          </div>
+
+          <div class="summary-item">
+            <div class="num" id="sumDue">0.00</div>
+            <div class="label" data-i18n="sum_due">Remaining Dues</div>
+          </div>
+
+          <div class="summary-item">
+            <div class="num" id="sumWhole">W: 0</div>
+            <div class="label">Whole</div>
+          </div>
+
+          <div class="summary-item">
+            <div class="num" id="sumCut">C: 0</div>
+            <div class="label">Cut</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="date-filter">
+        <label for="filterDate" class="sr-only" data-i18n="filter_label">Filter Date</label>
+        <input id="filterDate" type="date" />
+        <button id="todayBtn" class="btn small" data-i18n="btn_today">Today</button>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-wrap">
+        <table id="entriesTable" class="entries-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_date">Date</th>
+              <th data-i18n="th_name">Customer</th>
+              <th>Phone</th>
+              <th data-i18n="th_chick">Chickens</th>
+              <th>Type</th>
+              <th data-i18n="th_unit">Unit Price</th>
+              <th data-i18n="th_total">Total</th>
+              <th data-i18n="th_paid">Paid</th>
+              <th data-i18n="th_due">Due</th>
+              <th data-i18n="th_payment">Payment</th>
+              <th data-i18n="th_notes">Notes</th>
+              <th data-i18n="th_actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody">
+            <!-- rows injected -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyNotice" class="empty-notice" data-i18n="no_entries">No entries for selected date.</div>
+    </section>
+
+    <footer class="footer">
+      <small data-i18n="footer_text">@Hasibul, Made with ❤️ for shop owners • Data stored locally on this device</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
